@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Database files
+
+# Documentation and Large JSON files
+final.md
+*.json
+
+# Exceptions (We DO want to commit these json files)
+!package.json
+!package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db

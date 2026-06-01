@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  sbos-api:
+    build: .
+    image: ayushkumar/sbos-ibpm-api:latest
+    container_name: sbos_api
+    ports:
+      # Maps random port 8555 on the host to 8000 in the container
+      - "8555:8000"
+    volumes:
+      # Separate volume for persistent SQLite DB storage
+      - sbos_db_data:/app/data
+    environment:
+      - DB_PATH=/app/data/database.sqlite
+    restart: unless-stopped
+
+volumes:
+  sbos_db_data:

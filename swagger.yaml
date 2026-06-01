@@ -1,0 +1,71 @@
+openapi: 3.0.0
+info:
+  title: SBOS IBPM Data API
+  version: 1.0.0
+  description: API documentation for the SBOS IBPM backend endpoints. Requires Basic Auth (Username = bc_code, Password = bc_code).
+servers:
+  - url: http://localhost:8000/sbos-ibpm/v1
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+security:
+  - basicAuth: []
+paths:
+  /data:
+    get:
+      summary: Get Overall Data
+      description: Retrieves the complete JSON payload containing agent summary and all modules.
+      responses:
+        '200':
+          description: A complete data object
+  /data/agent_summary:
+    get:
+      summary: Get Agent Summary
+      description: Retrieves the summary details for the authenticated agent.
+      responses:
+        '200':
+          description: Agent summary object
+  /data/{module}:
+    get:
+      summary: Get Module Data
+      description: Retrieves data for a specific module (e.g., tcm, spm, arm, autopay, adrm, eaprm, aam). Also supports top-level recommendations and consents.
+      parameters:
+        - in: path
+          name: module
+          required: true
+          schema:
+            type: string
+          description: The name of the module or top-level key.
+      responses:
+        '200':
+          description: Module data object
+  /data/{module}/recommendations:
+    get:
+      summary: Get Module Recommendations
+      description: Retrieves the recommendations list for a specific module.
+      parameters:
+        - in: path
+          name: module
+          required: true
+          schema:
+            type: string
+          description: The name of the module (e.g., spm, tcm).
+      responses:
+        '200':
+          description: List of recommendations
+  /data/{module}/consents:
+    get:
+      summary: Get Module Consents
+      description: Retrieves the consents list for a specific module.
+      parameters:
+        - in: path
+          name: module
+          required: true
+          schema:
+            type: string
+          description: The name of the module (e.g., spm, tcm).
+      responses:
+        '200':
+          description: List of consents
